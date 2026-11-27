@@ -148,6 +148,135 @@ export async function getPostsByCategory(cat: BlogCategory): Promise<BlogPost[]>
 
 const SEED: BlogPost[] = [
   {
+    // Discover-Beitrag 27.11.2026. Alle Termine und Zählungen aus getFeiertage()/arbeitstageInYear()
+    // (feiertage.ts, arbeitstage.ts), Wochentage nachgerechnet. Werktags-Feiertage 2027 (Mo–Fr, ohne
+    // "partial"/"sunday-legal"): BW/BY 8, NW/RP/SL 7, BE/HE/MV/SN/ST/TH 6, BB/HB/HH/NI/SH 5
+    // (2026: 9/8/7…). Arbeitstage 2027: 253–256. Kein gesetzlicher Ersatztag (Polen: Art. 130 § 2 KP).
+    slug: "feiertage-2027-ueberblick-bundeslaender",
+    title: "Feiertage 2027: Vier fallen aufs Wochenende – was je Land bleibt",
+    excerpt:
+      "1. Mai, 3. Oktober und beide Weihnachtsfeiertage liegen 2027 am Wochenende. Alle Feiertage 2027 und wie viele je Bundesland auf einen Werktag fallen.",
+    category: "Feiertage & Urlaub",
+    publishedAt: "2026-11-27",
+    cover: { src: "/blog/feiertage-2027-maibaum.jpg", alt: "Geschmückter Maibaum mit Kranz und bunten Bändern auf einem Dorfplatz mit Fachwerkhäusern und Kirchturm in der Frühlingssonne" },
+    bodyHtml: `
+<p><strong>2027 ist kein gutes Jahr für Feiertage.</strong> Der Tag der Arbeit fällt auf einen Samstag, der Tag der Deutschen Einheit auf einen Sonntag, und Weihnachten liegt komplett am Wochenende. Von den neun bundesweiten Feiertagen bleiben nur fünf an Werktagen übrig. Je nach Bundesland ersetzen 2027 zwischen fünf und acht Feiertage einen Arbeitstag. Hier sind alle Termine und die Zahl für Ihr Land.</p>
+<h2>Die bundesweiten Feiertage 2027</h2>
+<ul>
+<li><strong>Neujahr:</strong> Freitag, 1. Januar</li>
+<li><strong>Karfreitag:</strong> Freitag, 26. März</li>
+<li><strong>Ostermontag:</strong> Montag, 29. März</li>
+<li><strong>Tag der Arbeit:</strong> Samstag, 1. Mai</li>
+<li><strong>Christi Himmelfahrt:</strong> Donnerstag, 6. Mai</li>
+<li><strong>Pfingstmontag:</strong> Montag, 17. Mai</li>
+<li><strong>Tag der Deutschen Einheit:</strong> Sonntag, 3. Oktober</li>
+<li><strong>1. Weihnachtsfeiertag:</strong> Samstag, 25. Dezember</li>
+<li><strong>2. Weihnachtsfeiertag:</strong> Sonntag, 26. Dezember</li>
+</ul>
+<p>Das Frühjahr ist gut gefüllt. Ostern liegt früh, Ostersonntag ist schon der 28. März. In derselben Nacht beginnt die Sommerzeit, mehr dazu im Beitrag <a href="/blog/ostern-2027-28-maerz-zeitumstellung">Ostern 2027 und Zeitumstellung</a>. Nach Pfingstmontag am 17. Mai folgt dagegen bis zum Jahresende kein einziger bundesweiter Feiertag an einem Werktag.</p>
+<h2>Regionale Feiertage 2027</h2>
+<ul>
+<li><strong>Heilige Drei Könige, Mittwoch, 6. Januar:</strong> Baden-Württemberg, Bayern, Sachsen-Anhalt</li>
+<li><strong>Internationaler Frauentag, Montag, 8. März:</strong> Berlin, Mecklenburg-Vorpommern</li>
+<li><strong>Fronleichnam, Donnerstag, 27. Mai:</strong> Baden-Württemberg, Bayern, Hessen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland; in Sachsen und Thüringen nur in einzelnen Gemeinden</li>
+<li><strong>Mariä Himmelfahrt, Sonntag, 15. August:</strong> Saarland und katholisch geprägte Gemeinden in Bayern</li>
+<li><strong>Weltkindertag, Montag, 20. September:</strong> Thüringen</li>
+<li><strong>Reformationstag, Sonntag, 31. Oktober:</strong> Brandenburg, Bremen, Hamburg, Mecklenburg-Vorpommern, Niedersachsen, Sachsen, Sachsen-Anhalt, Schleswig-Holstein, Thüringen</li>
+<li><strong>Allerheiligen, Montag, 1. November:</strong> Baden-Württemberg, Bayern, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland</li>
+<li><strong>Buß- und Bettag, Mittwoch, 17. November:</strong> Sachsen</li>
+</ul>
+<p>Drei regionale Feiertage liegen 2027 auf einem Montag. Sie bringen ein langes Wochenende ganz ohne Urlaub: den Frauentag in Berlin und Mecklenburg-Vorpommern (6. bis 8. März), den Weltkindertag in Thüringen (18. bis 20. September) und Allerheiligen in fünf Ländern (30. Oktober bis 1. November). Das Augsburger Friedensfest am 8. August fällt dagegen auf einen Sonntag.</p>
+<h2>So viele Feiertage fallen 2027 auf einen Werktag</h2>
+<p>Für die meisten Beschäftigten zählt nur eine Frage: Ersetzt der Feiertag einen Arbeitstag von Montag bis Freitag? Wir haben das für jedes Land durchgezählt. In Klammern steht der Wert für 2026.</p>
+<ul>
+<li><strong>8 Feiertage:</strong> Baden-Württemberg und Bayern (2026: 9)</li>
+<li><strong>7 Feiertage:</strong> Nordrhein-Westfalen, Rheinland-Pfalz und Saarland (2026: 8)</li>
+<li><strong>6 Feiertage:</strong> Berlin (7), Hessen (8), Mecklenburg-Vorpommern (7), Sachsen (8), Sachsen-Anhalt (8) und Thüringen (7)</li>
+<li><strong>5 Feiertage:</strong> Brandenburg, Bremen, Hamburg, Niedersachsen und Schleswig-Holstein (2026: 7)</li>
+</ul>
+<p>Am stärksten trifft es den Norden und Brandenburg. Dort fällt auch der Reformationstag auf einen Sonntag. Übrig bleiben nur die fünf bundesweiten Feiertage an Werktagen. Für Bayern sind Mariä Himmelfahrt und das Friedensfest nicht mitgezählt, weil sie nur in einem Teil des Landes gelten. 2027 liegen beide ohnehin am Wochenende. Die Termine für Ihr Land, auch als Kalenderdatei, finden Sie unter <a href="/feiertage/2027">Feiertage 2027</a>, zum Beispiel <a href="/feiertage/2027/bayern">Feiertage Bayern 2027</a> oder <a href="/feiertage/2027/niedersachsen">Feiertage Niedersachsen 2027</a>.</p>
+<h2>Gibt es einen Ersatztag?</h2>
+<p>Nein. Ein gesetzlicher Ersatztag ist in Deutschland nicht vorgesehen, wenn ein Feiertag auf ein Wochenende fällt. Der zusätzliche freie Tag entfällt dann einfach. In Polen ist das zum Beispiel anders: Dort bekommen Beschäftigte für einen Feiertag am Samstag einen anderen Tag frei. Einzelne Tarif- oder Arbeitsverträge können auch hierzulande eigene Regeln enthalten. Einen allgemeinen Anspruch gibt es aber nicht.</p>
+<p>Für alle, die regulär samstags arbeiten, etwa im Einzelhandel, ist der 1. Mai trotzdem ein Feiertag wie jeder andere. Die Geschäfte bleiben an diesem Samstag geschlossen.</p>
+<h2>Mehr Arbeitstage als 2026</h2>
+<p>Weniger Feiertage an Werktagen bedeuten mehr Arbeitstage. Bei einer Fünf-Tage-Woche hat 2027 je nach Land 253 bis 256 Arbeitstage, ein bis zwei mehr als 2026. Am meisten sind es in Brandenburg, Bremen, Hamburg, Niedersachsen und Schleswig-Holstein mit 256 Tagen, am wenigsten in Baden-Württemberg und Bayern mit 253. Die Zahlen für jeden Monat zeigt die Seite <a href="/arbeitstage/2027">Arbeitstage 2027</a>.</p>
+<h2>Was 2027 trotzdem bringt</h2>
+<p>Die guten Termine liegen in der ersten Jahreshälfte. Ostern bringt ohne Urlaub vier freie Tage am Stück, vom 26. bis 29. März. Christi Himmelfahrt fällt auf Donnerstag, den 6. Mai. Mit einem Urlaubstag am Freitag sind Sie vier Tage frei. In sechs Ländern klappt das an Fronleichnam am 27. Mai noch einmal. Wer vor oder nach Ostern vier Urlaubstage nimmt, kommt auf zehn freie Tage. Alle Kombinationen stehen im Beitrag <a href="/blog/brueckentage-2027-mit-4-urlaubstagen-10-tage-frei">Brückentage 2027: Mit 4 Urlaubstagen 10 Tage frei</a> und in der Tabelle <a href="/brueckentage/2027">Brückentage 2027</a>.</p>
+<p>Auch Weihnachten hat eine gute Seite. Heiligabend und Silvester sind 2027 Freitage. Mit fünf Urlaubstagen vom 20. bis 24. Dezember sind Sie neun Tage frei, von Samstag, 18., bis Sonntag, 26. Dezember. Neujahr 2028 fällt dann auf einen Samstag.</p>
+<h2>So planen Sie 2027</h2>
+<p>Tragen Sie die Brückentage früh ein, vor allem den 7. Mai. Den passenden Plan für Ihr Bundesland rechnet der <a href="/urlaubsplaner/2027">Urlaubsplaner 2027</a> aus. Wer lieber auf Papier plant, nimmt den <a href="/kalender-zum-ausdrucken/2027">Kalender 2027 zum Ausdrucken</a> mit den Feiertagen je Bundesland. Eltern gleichen die freien Tage am besten gleich mit den <a href="/schulferien/2027">Schulferien 2027</a> ab. Wie Feiertage in Deutschland grundsätzlich geregelt sind, erklärt der Beitrag <a href="/blog/feiertage-in-deutschland-ueberblick">Feiertage in Deutschland</a>.</p>
+<p>Alle Angaben ohne Gewähr. Gezählt sind die gesetzlichen Feiertage nach den Feiertagsgesetzen der Länder bei einer Fünf-Tage-Woche von Montag bis Freitag.</p>`,
+    faq: [
+      { q: "Welche Feiertage fallen 2027 auf ein Wochenende?", a: "Bundesweit der Tag der Arbeit (Samstag, 1. Mai), der Tag der Deutschen Einheit (Sonntag, 3. Oktober) sowie der 1. und 2. Weihnachtsfeiertag (Samstag und Sonntag, 25. und 26. Dezember). Regional kommen der Reformationstag (Sonntag, 31. Oktober) und Mariä Himmelfahrt (Sonntag, 15. August) dazu." },
+      { q: "Gibt es einen Ersatztag, wenn ein Feiertag auf einen Samstag fällt?", a: "Nein. Ein gesetzlicher Ersatztag ist in Deutschland nicht vorgesehen. Nur einzelne Tarif- oder Arbeitsverträge können eigene Regeln enthalten." },
+      { q: "Welches Bundesland hat 2027 die meisten Feiertage an Werktagen?", a: "Baden-Württemberg und Bayern mit je 8 Feiertagen von Montag bis Freitag. Die wenigsten haben Brandenburg, Bremen, Hamburg, Niedersachsen und Schleswig-Holstein mit je 5." },
+      { q: "Wann ist Ostern 2027?", a: "Ostersonntag ist am 28. März 2027. Karfreitag ist der 26. März, Ostermontag der 29. März. Beide sind in allen Bundesländern gesetzliche Feiertage." },
+    ],
+    source: "seed",
+  },
+  {
+    // Discover-Beitrag 27.11.2026. Ostern aus easterSunday() (Meeus/Jones/Butcher), Sommerzeit aus
+    // getDSTChanges() (letzter Sonntag im März): beides 28.03.2027. Gleicher Tag auch 2024, wieder 2032
+    // (Schleife 1996–2045). Vollmond 22.03.2027 11:41 (moonPhases.ts), Frühlingsanfang 20.03. 21:24
+    // (astroYear.ts). Sonnenaufgang 27./28.03. aus sun.ts. Osterferien aus schulferien.data.ts (KMK).
+    slug: "ostern-2027-28-maerz-zeitumstellung",
+    title: "Ostern 2027 am 28. März: Am selben Tag beginnt die Sommerzeit",
+    excerpt:
+      "Ostersonntag ist 2027 der 28. März. In derselben Nacht werden die Uhren von 2 auf 3 Uhr vorgestellt. Was das für Osternacht, Frühstück und Osterferien heißt.",
+    category: "Feiertage & Urlaub",
+    publishedAt: "2026-11-27",
+    cover: { src: "/blog/ostern-2027-zeitumstellung.jpg", alt: "Wecker im Gras zwischen bemalten Ostereiern und Osterglocken, im Hintergrund eine Dorfkirche im Morgenlicht" },
+    bodyHtml: `
+<p><strong>Ostern fällt 2027 auf Sonntag, den 28. März.</strong> Das ist früh im Jahr. Und es hat eine Folge, die viele erst am Ostermorgen bemerken: In derselben Nacht beginnt die Sommerzeit. Um 2 Uhr werden die Uhren auf 3 Uhr vorgestellt. Die Nacht zum Ostersonntag ist also eine Stunde kürzer. Hier sind alle Termine rund um Ostern 2027 und ein paar praktische Hinweise für das lange Wochenende.</p>
+<h2>Warum Ostern 2027 so früh liegt</h2>
+<p>Ostern ist der erste Sonntag nach dem ersten Vollmond im Frühling. Die Kirche rechnet dafür mit dem 21. März als Frühlingsbeginn. Der erste Vollmond danach ist 2027 am Montag, 22. März, um 11:41 Uhr. Der Sonntag darauf ist der 28. März. Frühestens kann Ostern auf den 22. März fallen, spätestens auf den 25. April. Zum Vergleich: 2026 war Ostersonntag am 5. April, 2028 ist er am 16. April. Alle Vollmondtermine des Jahres finden Sie unter <a href="/vollmond/2027">Vollmond 2027</a>.</p>
+<h2>Ostern und Zeitumstellung am selben Tag</h2>
+<p>Die Sommerzeit beginnt in der EU immer am letzten Sonntag im März. 2027 ist das der 28. März, also genau Ostersonntag. In der Nacht von Karsamstag auf Ostersonntag springt die Uhr um 2:00 Uhr auf 3:00 Uhr. Ganz selten ist das nicht. Zuletzt fielen beide Termine 2024 zusammen, das nächste Mal wieder 2032. Die Termine der Umstellung stehen unter <a href="/zeitumstellung/2027">Zeitumstellung 2027</a>. Die Merkregel für vor und zurück erklärt der Beitrag <a href="/blog/zeitumstellung-2026-sommerzeit-winterzeit">Zeitumstellung 2026</a>. Zurückgestellt wird 2027 am 31. Oktober.</p>
+<h2>Was die verlorene Stunde am Ostermorgen bedeutet</h2>
+<p>Viele Gemeinden feiern die Osternacht spät am Samstagabend oder ganz früh am Ostermorgen, damit die Feier in den Sonnenaufgang führt. 2027 steht dieser Sonnenaufgang auf der Uhr eine Stunde später als am Vortag. In Berlin geht die Sonne am Karsamstag um 5:53 Uhr auf, am Ostersonntag um 6:50 Uhr. In München ist es am Ostersonntag 7:00 Uhr, in Köln 7:17 Uhr. Wer zu einem Gottesdienst um 5 Uhr geht, steht nach der inneren Uhr also schon um 4 Uhr auf. Die genauen Zeiten legt jede Gemeinde selbst fest, sie stehen meist im Pfarrbrief. Die Sonnenzeiten für Ihre Stadt zeigt die Seite <a href="/sonnenaufgang-sonnenuntergang">Sonnenaufgang und Sonnenuntergang</a>.</p>
+<ul>
+<li><strong>Osterfrühstück:</strong> Kinder wachen nach ihrer inneren Uhr auf. Wer sonst um 6 Uhr wach ist, steht am Ostersonntag erst gegen 7 Uhr am Bett der Eltern. Für viele Familien ist das ein kleines Geschenk.</li>
+<li><strong>Osterfeuer:</strong> Viele Orte zünden ihr Feuer am Karsamstag oder am Ostersonntag an. Wer am Samstag bis nach Mitternacht feiert, hat danach eine Stunde weniger Schlaf.</li>
+<li><strong>Uhren:</strong> Handy, Computer und Funkuhr stellen sich selbst um. Backofen, Autouhr und Wanduhr stellen Sie am besten schon am Samstagabend vor.</li>
+<li><strong>Nach Ostern:</strong> Der Ostermontag ist in allen Ländern frei. Für die meisten Beschäftigten ist Dienstag, der 30. März, der erste Arbeitstag nach der Umstellung. Der Körper hat also zwei Tage Zeit, sich an die neue Zeit zu gewöhnen.</li>
+</ul>
+<h2>Alle Termine rund um Ostern 2027</h2>
+<ul>
+<li><strong>Rosenmontag:</strong> Montag, 8. Februar</li>
+<li><strong>Aschermittwoch:</strong> Mittwoch, 10. Februar, Beginn der Fastenzeit</li>
+<li><strong>Palmsonntag:</strong> Sonntag, 21. März</li>
+<li><strong>Gründonnerstag:</strong> Donnerstag, 25. März</li>
+<li><strong>Karfreitag:</strong> Freitag, 26. März, Feiertag in allen Ländern</li>
+<li><strong>Ostersonntag:</strong> Sonntag, 28. März</li>
+<li><strong>Ostermontag:</strong> Montag, 29. März, Feiertag in allen Ländern</li>
+<li><strong>Christi Himmelfahrt:</strong> Donnerstag, 6. Mai</li>
+<li><strong>Pfingsten:</strong> Sonntag und Montag, 16. und 17. Mai</li>
+<li><strong>Fronleichnam:</strong> Donnerstag, 27. Mai, Feiertag in sechs Ländern</li>
+</ul>
+<p>Weil Ostern früh liegt, ist auch der Karneval 2027 schon am 10. Februar vorbei. Details dazu stehen unter <a href="/besondere-tage/2027/rosenmontag">Rosenmontag 2027</a>. Wie lange es noch bis zum Fest dauert, zeigt der Countdown <a href="/wie-viele-tage-bis/ostern">Wie viele Tage bis Ostern</a>. Die Woche vor Ostern zeigt die <a href="/kw/12-2027">Kalenderwoche 12</a>. Alle gesetzlichen Feiertage je Bundesland finden Sie unter <a href="/feiertage/2027">Feiertage 2027</a>. Warum 2027 insgesamt ein schwaches Feiertagsjahr ist, steht im Beitrag <a href="/blog/feiertage-2027-ueberblick-bundeslaender">Feiertage 2027</a>.</p>
+<h2>Osterferien 2027: fast überall ab 22. März</h2>
+<p>In den meisten Ländern beginnen die Osterferien am Montag, 22. März, eine Woche vor Ostern. Einige Länder weichen davon ab:</p>
+<ul>
+<li><strong>22. März bis 2. April:</strong> Bayern, Berlin, Hessen, Rheinland-Pfalz</li>
+<li><strong>22. März bis 3. April:</strong> Brandenburg, Bremen, Niedersachsen, Nordrhein-Westfalen, Thüringen</li>
+<li><strong>Sachsen-Anhalt:</strong> 22. bis 27. März. Die Ferien enden dort schon am Karsamstag.</li>
+<li><strong>Mecklenburg-Vorpommern:</strong> 24. März bis 2. April</li>
+<li><strong>Sachsen:</strong> 26. März bis 2. April</li>
+<li><strong>Baden-Württemberg:</strong> Gründonnerstag, 25. März, und 30. März bis 3. April</li>
+<li><strong>Saarland:</strong> 30. März bis 9. April; <strong>Schleswig-Holstein:</strong> 30. März bis 10. April. Hier beginnen die Ferien erst nach Ostern.</li>
+<li><strong>Hamburg:</strong> Die Frühjahrsferien liegen schon vom 1. bis 12. März.</li>
+</ul>
+<p>Wer mit Kindern verreist, fährt in vielen Ländern am Wochenende 20. und 21. März los. Rechnen Sie dann mit vollen Straßen. Details je Land stehen unter <a href="/osterferien/2027">Osterferien 2027</a>, zum Beispiel <a href="/osterferien/2027/saarland">Osterferien Saarland 2027</a>. Eltern, die mitfahren wollen: Mit vier Urlaubstagen vor oder nach Ostern ergeben sich zehn freie Tage am Stück. Wie das geht, steht im Beitrag <a href="/blog/brueckentage-2027-mit-4-urlaubstagen-10-tage-frei">Brückentage 2027</a>.</p>
+<p>Angaben ohne Gewähr. Die Ferientermine stammen aus dem Ferienkalender der Kultusministerkonferenz, maßgeblich ist der Ferienplan des jeweiligen Landes.</p>`,
+    faq: [
+      { q: "Wann ist Ostern 2027?", a: "Ostersonntag ist am 28. März 2027. Karfreitag fällt auf den 26. März, Ostermontag auf den 29. März. Beide sind bundesweit gesetzliche Feiertage." },
+      { q: "Wann ist die Zeitumstellung 2027?", a: "In der Nacht zum Ostersonntag, 28. März 2027: Um 2:00 Uhr werden die Uhren auf 3:00 Uhr vorgestellt. Zurück auf die Winterzeit geht es am 31. Oktober 2027." },
+      { q: "Wie oft fallen Ostern und Zeitumstellung zusammen?", a: "Immer dann, wenn Ostersonntag der letzte Sonntag im März ist. Das war zuletzt 2024 so, nach 2027 wieder 2032." },
+      { q: "Wann sind die Osterferien 2027?", a: "In den meisten Ländern ab Montag, 22. März 2027. Im Saarland und in Schleswig-Holstein beginnen sie erst am 30. März, Hamburg hat seine Frühjahrsferien schon vom 1. bis 12. März." },
+    ],
+    source: "seed",
+  },
+  {
     // Discover-Beitrag 16.11.2026, sechs Tage vorher. Totensonntag = Sonntag vor dem 1. Advent (29.11.2026),
     // liegt immer zwischen 20. und 26. November; 2027: 21.11., 2028: 26.11. Tanzverbot-Zeiten: Bayern 2–24 Uhr,
     // Bußgeld bis 10.000 € (muenchen.de), Berlin 4–21 Uhr (t-online), NRW bis 18 Uhr (Stadt Köln), übrige Länder
@@ -328,7 +457,7 @@ const SEED: BlogPost[] = [
 <li><strong>Internationaler Frauentag (Montag, 8. März)</strong> in Berlin und Mecklenburg-Vorpommern: 4 Urlaubstage (9. bis 12. März) ergeben 9 freie Tage.</li>
 </ul>
 <h2>Die schlechte Nachricht: 4 Feiertage am Wochenende</h2>
-<p>2027 fallen der <strong>Tag der Arbeit (Samstag, 1. Mai)</strong>, der <strong>Tag der Deutschen Einheit (Sonntag, 3. Oktober)</strong> sowie der <strong>1. und 2. Weihnachtsfeiertag (Samstag und Sonntag, 25. und 26. Dezember)</strong> auf ein Wochenende. Anders als in manchen Nachbarländern gibt es in Deutschland keinen Ersatzfeiertag: Diese vier Tage sind für Arbeitnehmer mit 5-Tage-Woche schlicht verloren. Von den neun bundesweiten Feiertagen bleiben damit nur fünf an Werktagen – 2026 waren es noch sieben. Entsprechend hat 2027 je nach Bundesland 253 bis 256 Arbeitstage, mehr als in fast jedem anderen Jahr.</p>
+<p>2027 fallen der <strong>Tag der Arbeit (Samstag, 1. Mai)</strong>, der <strong>Tag der Deutschen Einheit (Sonntag, 3. Oktober)</strong> sowie der <strong>1. und 2. Weihnachtsfeiertag (Samstag und Sonntag, 25. und 26. Dezember)</strong> auf ein Wochenende. Anders als in manchen Nachbarländern gibt es in Deutschland keinen Ersatzfeiertag: Diese vier Tage sind für Arbeitnehmer mit 5-Tage-Woche schlicht verloren. Von den neun bundesweiten Feiertagen bleiben damit nur fünf an Werktagen – 2026 waren es noch sieben. Entsprechend hat 2027 je nach Bundesland 253 bis 256 Arbeitstage, mehr als in fast jedem anderen Jahr. Wie viele Feiertage in Ihrem Land auf einen Werktag fallen, zeigt der Beitrag <a href="/blog/feiertage-2027-ueberblick-bundeslaender">Feiertage 2027</a>.</p>
 <p>Ein Trost: Weihnachten am Wochenende bedeutet, dass die Weihnachtswoche (Montag 20. bis Freitag 24. Dezember) mit 5 Urlaubstagen zu 9 freien Tagen bis zum 26. Dezember wird, und Neujahr 2028 fällt auf einen Samstag – wer bis Silvester durcharbeitet, hat dennoch das lange Wochenende 1. bis 2. Januar 2028.</p>
 <h2>Lange Wochenenden ganz ohne Urlaub</h2>
 <p>Drei Termine schenken 2027 allen Bundesländern ein verlängertes Wochenende ohne einen einzigen Urlaubstag: <strong>Neujahr</strong> (Freitag, 1. bis Sonntag, 3. Januar), <strong>Ostern</strong> (Karfreitag, 26. bis Ostermontag, 29. März – vier Tage) und <strong>Pfingsten</strong> (Samstag, 15. bis Montag, 17. Mai).</p>
@@ -367,7 +496,7 @@ const SEED: BlogPost[] = [
 <h2>Die Termine auf einen Blick</h2>
 <ul>
 <li><strong>Ende der Sommerzeit 2026:</strong> Sonntag, 25. Oktober 2026, 3:00 Uhr → 2:00 Uhr.</li>
-<li><strong>Beginn der Sommerzeit 2027:</strong> Sonntag, 28. März 2027, 2:00 Uhr → 3:00 Uhr.</li>
+<li><strong>Beginn der Sommerzeit 2027:</strong> Sonntag, 28. März 2027, 2:00 Uhr → 3:00 Uhr. Das ist zugleich Ostersonntag, mehr dazu im Beitrag <a href="/blog/ostern-2027-28-maerz-zeitumstellung">Ostern 2027</a>.</li>
 <li><strong>Ende der Sommerzeit 2027:</strong> Sonntag, 31. Oktober 2027 – der spätestmögliche Termin.</li>
 </ul>
 <p>Die Regel ist EU-weit einheitlich: letzter Sonntag im März und letzter Sonntag im Oktober. Alle Termine für die kommenden Jahre: <a href="/zeitumstellung/2026">Zeitumstellung 2026</a> und <a href="/zeitumstellung/2027">Zeitumstellung 2027</a>.</p>
