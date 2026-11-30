@@ -1,4 +1,5 @@
 import PageWithSidebar from "@/components/de/PageWithSidebar";
+import { isKalenderblattIso } from "@/lib/de/kalenderblattRange";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -141,7 +142,7 @@ export default async function BesondererTagPage({ params }: { params: Promise<{ 
               {formatLongDE(iso)}{endIso && <> – {formatLongDE(endIso)}</>}
             </div>
             <div className="text-sm text-slate-600">{weekdayDE(iso)}</div>
-            <Link href={`/kalenderblatt/${iso}`} className="mt-2 inline-block text-xs font-medium text-navy-600 hover:underline">Zum Kalenderblatt →</Link>
+            {isKalenderblattIso(iso) && <Link href={`/kalenderblatt/${iso}`} className="mt-2 inline-block text-xs font-medium text-navy-600 hover:underline">Zum Kalenderblatt →</Link>}
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             {isToday ? (

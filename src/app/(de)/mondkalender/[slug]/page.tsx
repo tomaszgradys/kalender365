@@ -1,4 +1,5 @@
 import PageWithSidebar from "@/components/de/PageWithSidebar";
+import { isKalenderblattIso } from "@/lib/de/kalenderblattRange";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -256,7 +257,11 @@ export default async function MondkalenderPage({ params }: { params: Promise<{ s
                 return (
                   <tr key={d.iso} className={`border-t border-slate-100 ${we ? "bg-navy-50/30" : ""}`}>
                     <td className="whitespace-nowrap px-3 py-1.5">
-                      <Link href={`/kalenderblatt/${d.iso}`} className="font-medium text-navy-800 hover:text-navy-600">{d.day}. {WEEKDAY_SHORT_DE[d.weekdayIdx]}</Link>
+                      {isKalenderblattIso(d.iso) ? (
+                        <Link href={`/kalenderblatt/${d.iso}`} className="font-medium text-navy-800 hover:text-navy-600">{d.day}. {WEEKDAY_SHORT_DE[d.weekdayIdx]}</Link>
+                      ) : (
+                        <span className="font-medium text-navy-800">{d.day}. {WEEKDAY_SHORT_DE[d.weekdayIdx]}</span>
+                      )}
                     </td>
                     <td className="px-3 py-1.5 text-slate-600">{d.sign.symbol} {d.sign.name}</td>
                     <td className="px-3 py-1.5"><TagBadge tag={d.sign.tag} /></td>

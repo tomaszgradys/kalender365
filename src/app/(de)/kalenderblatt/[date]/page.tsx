@@ -13,6 +13,7 @@ import { getBauernregel } from "@/lib/de/bauernregeln";
 import { sternzeichenByDate } from "@/lib/de/sternzeichen";
 import { getAnlaesseAmTag } from "@/lib/de/besondereTage";
 import { ogMeta } from "@/lib/de/ogMeta";
+import { isKalenderblattIso, isKalenderblattYear } from "@/lib/de/kalenderblattRange";
 
 function pad(n: number) {
   return n.toString().padStart(2, "0");
@@ -23,7 +24,7 @@ function parseDate(raw: string): { y: number; m0: number; d: number; iso: string
   const y = Number(m[1]);
   const m0 = Number(m[2]) - 1;
   const d = Number(m[3]);
-  if (y < 1900 || y > 2100 || m0 < 0 || m0 > 11) return null;
+  if (!isKalenderblattYear(y) || m0 < 0 || m0 > 11) return null;
   const dim = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
   if (d < 1 || d > dim) return null;
   return { y, m0, d, iso: `${y}-${pad(m0 + 1)}-${pad(d)}` };
@@ -175,8 +176,8 @@ export default async function KalenderblattPage({ params }: { params: Promise<{ 
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2 text-sm">
-          <Link href={`/kalenderblatt/${prevDate}`} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:border-navy-300 hover:text-navy-600">← Vortag</Link>
-          <Link href={`/kalenderblatt/${nextDate}`} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:border-navy-300 hover:text-navy-600">Folgetag →</Link>
+          {isKalenderblattIso(prevDate) && <Link href={`/kalenderblatt/${prevDate}`} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:border-navy-300 hover:text-navy-600">← Vortag</Link>}
+          {isKalenderblattIso(nextDate) && <Link href={`/kalenderblatt/${nextDate}`} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:border-navy-300 hover:text-navy-600">Folgetag →</Link>}
           <Link href={`/kalender/${monthSlug}`} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:border-navy-300 hover:text-navy-600">Monat {MONTH_NAMES_DE[p.m0]} {p.y}</Link>
           <Link href={`/kalender/${p.y}`} className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:border-navy-300 hover:text-navy-600">Kalender {p.y}</Link>
         </div>

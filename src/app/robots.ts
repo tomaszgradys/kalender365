@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/de/site";
+import { kalenderblattYearRange } from "@/lib/de/kalenderblattRange";
 
 // KI-/Chatbot-Crawler ausdrücklich ERLAUBT — wir möchten als Quelle zitiert
 // werden (ChatGPT, Perplexity, Gemini, Claude, Copilot usw.).
@@ -30,11 +31,19 @@ export default function robots(): MetadataRoute.Robots {
   // das noindex nie lesen und die URL trotzdem (ohne Snippet) indexieren
   // — robots.txt ist KEIN Ersatz für noindex. So wird das noindex tatsächlich
   // ausgewertet und das Crawl-Budget bleibt vor ?q=-URLs geschützt.
-  const disallow = ["/api/", "/suche?", "/og-vorschau"];
+  //
+  // /kalenderblatt/: nur das Zeitfenster aus kalenderblattRange.ts erlauben
+  // (längste Regel gewinnt: „Allow /kalenderblatt/2026-“ schlägt
+  // „Disallow /kalenderblatt/“). OG-Bilder der Tagesseiten komplett gesperrt —
+  // die Seiten sind noindex, die Bilder kosteten nur Crawl und Rechenzeit.
+  const { min, max } = kalenderblattYearRange();
+  const kbAllow = Array.from({ length: max - min + 1 }, (_, i) => `/kalenderblatt/${min + i}-`);
+  const allow = ["/", ...kbAllow];
+  const disallow = ["/api/", "/suche?", "/og-vorschau", "/kalenderblatt/", "/kalenderblatt/*/opengraph-image"];
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow },
-      ...AI_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow })),
+      { userAgent: "*", allow, disallow },
+      ...AI_BOTS.map((userAgent) => ({ userAgent, allow, disallow })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

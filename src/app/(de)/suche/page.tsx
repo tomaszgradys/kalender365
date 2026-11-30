@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isKalenderblattYear } from "@/lib/de/kalenderblattRange";
 import Link from "next/link";
 import PageWithSidebar from "@/components/de/PageWithSidebar";
 import { berlinNow } from "@/lib/de/now";
@@ -77,7 +78,7 @@ function smartMatches(q: string, year: number): Result[] {
   const day = dayMatch ? Number(dayMatch[1]) : null;
   const yy = y && parseYear(String(y)) ? y : year;
 
-  if (monthHit && day && day >= 1 && day <= 31) {
+  if (monthHit && day && day >= 1 && day <= 31 && isKalenderblattYear(yy)) {
     const iso = `${yy}-${pad(monthHit.i + 1)}-${pad(day)}`;
     out.push({ href: routes.kalenderblatt(iso), title: `${day}. ${MONTH_NAMES_DE[monthHit.i]} ${yy}`, sub: "Kalenderblatt" });
   }
